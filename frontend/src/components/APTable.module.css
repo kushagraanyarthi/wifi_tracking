@@ -1,0 +1,62 @@
+.wrap {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.heading {
+  font-family: var(--font-head);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg3);
+}
+.count { color: var(--cyan); margin-left: 6px; }
+
+.empty {
+  padding: 20px;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+.table th {
+  padding: 6px 10px;
+  text-align: left;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--border);
+  font-weight: normal;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.table td {
+  padding: 5px 10px;
+  border-bottom: 1px solid rgba(13,58,13,0.5);
+  color: var(--text);
+  white-space: nowrap;
+}
+.table tr:last-child td { border-bottom: none; }
+.table tr:hover td { background: rgba(0,255,65,0.03); }
+
+.ssid  { color: var(--green); max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+.bssid { color: var(--text-dim); font-size: 10px; }
+
+.rssiWrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 120px;
+}
+.rssiBar {
+  height: 4px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  transition: width 0.4s ease;
+}

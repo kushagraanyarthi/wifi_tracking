@@ -29,11 +29,20 @@ def collect_session(label, duration=COLLECTION_DURATION, interval=SCAN_INTERVAL_
         sl = interval-(time.time()-t0)
         if sl > 0: time.sleep(sl)
     if not rows: raise RuntimeError("No data.")
-    fieldnames = list(rows[0].keys())
+    # Build fieldnames from the union of all rows so new APs appearing
+    # mid-session don't crash the writer.
+    seen = {}
     for r in rows:
-        for f in fieldnames: r.setdefault(f,None)
-    with open(fname,"w",newline="") as fh:
-        w = csv.DictWriter(fh,fieldnames=fieldnames)
+        for k in r:
+            if k not in seen:
+                seen[k] = None
+    fieldnames = list(seen.keys())
+    # Back-fill missing keys with None so every row has every column
+    for r in rows:
+        for f in fieldnames:
+            r.setdefault(f, None)
+    with open(fname, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=fieldnames)
         w.writeheader(); w.writerows(rows)
     if verbose: print("[Collector] Saved "+str(len(rows))+" samples -> "+fname+"\n")
     return fname

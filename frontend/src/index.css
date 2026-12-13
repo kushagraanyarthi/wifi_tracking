@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green:     #00ff41;
+  --green-dim: #00c032;
+  --green-dark:#003a0e;
+  --red:       #ff2d55;
+  --amber:     #ffb300;
+  --cyan:      #00e5ff;
+  --bg:        #030f03;
+  --bg2:       #071207;
+  --bg3:       #0a1a0a;
+  --border:    #0d3a0d;
+  --text:      #a0d9a0;
+  --text-dim:  #3a7a3a;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-head: 'Orbitron', monospace;
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg);
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--green-dark); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--green-dim); }
+
+button {
+  font-family: var(--font-mono);
+  cursor: pointer;
+  border: 1px solid var(--green-dim);
+  background: transparent;
+  color: var(--green);
+  padding: 6px 14px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  text-transform: uppercase;
+}
+button:hover:not(:disabled) {
+  background: var(--green-dark);
+  box-shadow: 0 0 8px var(--green-dim);
+}
+button:disabled { opacity: 0.35; cursor: not-allowed; }
+button.danger  { border-color: var(--red);   color: var(--red);   }
+button.danger:hover:not(:disabled) { background: rgba(255,45,85,0.12); box-shadow: 0 0 8px var(--red); }
+button.active  { background: var(--green-dark); box-shadow: 0 0 10px var(--green); color: var(--green); }
+button.amber   { border-color: var(--amber); color: var(--amber); }
+button.amber:hover:not(:disabled) { background: rgba(255,179,0,0.1); box-shadow: 0 0 8px var(--amber); }
+
+select {
+  font-family: var(--font-mono);
+  background: var(--bg2);
+  color: var(--green);
+  border: 1px solid var(--border);
+  padding: 5px 8px;
+  font-size: 12px;
+}
+select:focus { outline: none; border-color: var(--green-dim); }
+
+input[type=number], input[type=range] {
+  font-family: var(--font-mono);
+  background: var(--bg2);
+  color: var(--green);
+  border: 1px solid var(--border);
+  padding: 5px 8px;
+  font-size: 12px;
+  width: 70px;
+}
+input:focus { outline: none; border-color: var(--green-dim); }
+
+a { color: var(--cyan); text-decoration: none; }
+
+/* scanline overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,255,65,0.015) 2px,
+    rgba(0,255,65,0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}

@@ -7,19 +7,28 @@ from typing import Tuple, List
 from config import WINDOW_SIZE, WINDOW_STEP, DATA_DIR
 
 def _features_for_signal(sig):
-    n=len(sig); diffs=np.diff(sig)
-    mean=float(np.mean(sig)); std=float(np.std(sig))
-    mn=float(np.min(sig)); mx=float(np.max(sig))
-    rng=mx-mn; median=float(np.median(sig))
-    iqr=float(np.percentile(sig,75)-np.percentile(sig,25))
-    skw=float(stats.skew(sig)); kurt=float(stats.kurtosis(sig))
-    mad=float(np.mean(np.abs(diffs))) if len(diffs)>0 else 0.0
-    zcr=float(np.sum(np.diff(np.sign(sig-mean))!=0))/n
-    rms=float(np.sqrt(np.mean(sig**2)))
-    spectrum=np.abs(fft(sig-mean))
-    dom_pow=float(np.max(spectrum[1:n//2+1])) if n>2 else 0.0
-    return dict(mean=mean,std=std,min=mn,max=mx,range=rng,median=median,iqr=iqr,
-                skew=skw,kurt=kurt,mad=mad,zcr=zcr,rms=rms,dom_pow=dom_pow)
+    n = len(sig); diffs = np.diff(sig)
+    mean   = float(np.mean(sig));  std  = float(np.std(sig))
+    mn     = float(np.min(sig));   mx   = float(np.max(sig))
+    rng    = mx - mn;              median = float(np.median(sig))
+    iqr    = float(np.percentile(sig, 75) - np.percentile(sig, 25))
+    # skew / kurtosis are undefined (or numerically unstable) on constant signals
+    if std == 0.0:
+        skw = 0.0; kurt = 0.0
+    else:
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            skw  = float(stats.skew(sig))
+            kurt = float(stats.kurtosis(sig))
+    mad     = float(np.mean(np.abs(diffs))) if len(diffs) > 0 else 0.0
+    zcr     = float(np.sum(np.diff(np.sign(sig - mean)) != 0)) / n
+    rms     = float(np.sqrt(np.mean(sig ** 2)))
+    spectrum = np.abs(fft(sig - mean))
+    dom_pow  = float(np.max(spectrum[1:n // 2 + 1])) if n > 2 else 0.0
+    return dict(mean=mean, std=std, min=mn, max=mx, range=rng, median=median,
+                iqr=iqr, skew=skw, kurt=kurt, mad=mad, zcr=zcr, rms=rms,
+                dom_pow=dom_pow)
 
 def load_csv_files(data_dir=DATA_DIR):
     files=glob.glob(os.path.join(data_dir,"*.csv"))

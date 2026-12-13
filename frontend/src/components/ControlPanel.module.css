@@ -1,0 +1,90 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--border);
+}
+
+.section {
+  background: var(--bg2);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sectionHead {
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.label {
+  color: var(--text-dim);
+  font-size: 11px;
+  width: 44px;
+  flex-shrink: 0;
+  letter-spacing: 0.05em;
+}
+
+.hint { color: var(--text-dim); font-size: 11px; }
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text);
+  cursor: pointer;
+}
+.check input { accent-color: var(--green); }
+
+.btnRow {
+  display: flex;
+  gap: 8px;
+}
+
+.statusMsg {
+  font-size: 10px;
+  color: var(--text-dim);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 5px 8px;
+  line-height: 1.5;
+}
+.errMsg { color: var(--red); border-color: rgba(255,45,85,0.3); }
+.okMsg  { color: var(--green); border-color: rgba(0,255,65,0.2); }
+
+.progressWrap {
+  position: relative;
+  height: 6px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.progressBar {
+  height: 100%;
+  background: var(--green-dim);
+  transition: width 0.4s linear;
+  box-shadow: 0 0 6px var(--green);
+}
+.progressPct {
+  position: absolute;
+  right: 4px;
+  top: -1px;
+  font-size: 9px;
+  color: var(--green);
+}

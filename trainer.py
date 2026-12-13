@@ -10,7 +10,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split, StratifiedKFold, cross_val_score
 from sklearn.metrics import classification_report, confusion_matrix, accuracy_score, roc_curve, auc
 from sklearn.pipeline import Pipeline
-from config import MODEL_PATH, MODEL_DIR, LOG_DIR, RANDOM_STATE, TEST_SIZE, CV_FOLDS, LABEL_NAMES
+from config import MODEL_PATH, FEATURE_NAMES_PATH, MODEL_DIR, LOG_DIR, RANDOM_STATE, TEST_SIZE, CV_FOLDS, LABEL_NAMES
 
 def _build(mtype="rf"):
     if mtype=="rf":   clf=RandomForestClassifier(n_estimators=200,min_samples_leaf=2,n_jobs=-1,random_state=RANDOM_STATE)
@@ -35,8 +35,10 @@ def train(X, y, feature_names, model_type="rf", plot=True):
     pipe.fit(X_tr,y_tr); y_pred=pipe.predict(X_te)
     print("[Trainer] Test acc: "+str(round(accuracy_score(y_te,y_pred),3))+"\n")
     print(classification_report(y_te,y_pred,target_names=[LABEL_NAMES[0],LABEL_NAMES[1]]))
-    joblib.dump(pipe,MODEL_PATH)
-    print("[Trainer] Model saved -> "+MODEL_PATH)
+    joblib.dump(pipe, MODEL_PATH)
+    joblib.dump(list(feature_names), FEATURE_NAMES_PATH)
+    print("[Trainer] Model saved -> " + MODEL_PATH)
+    print("[Trainer] Feature names saved -> " + FEATURE_NAMES_PATH)
     if plot:
         cm=confusion_matrix(y_te,y_pred)
         fig,ax=plt.subplots(figsize=(5,4))

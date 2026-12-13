@@ -1,0 +1,120 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+}
+
+/* ── Radar ── */
+.radar {
+  width: 160px;
+  height: 160px;
+  opacity: 0.4;
+  transition: opacity 0.3s;
+  overflow: visible;
+}
+.radarActive { opacity: 1; }
+
+/* ── Status text ── */
+.status {
+  text-align: center;
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.status small {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  display: block;
+  margin-top: 4px;
+  letter-spacing: 0.04em;
+}
+
+.idle      { color: var(--text-dim); }
+.buffering { color: var(--amber); }
+
+.person {
+  color: var(--red);
+  text-shadow: 0 0 12px var(--red), 0 0 24px rgba(255,45,85,0.4);
+  animation: pulse-red 0.8s ease-in-out infinite alternate;
+}
+.empty {
+  color: var(--green);
+  text-shadow: 0 0 10px var(--green-dim);
+}
+
+@keyframes pulse-red {
+  from { text-shadow: 0 0 8px var(--red); }
+  to   { text-shadow: 0 0 22px var(--red), 0 0 44px rgba(255,45,85,0.5); }
+}
+
+.glitch { animation: glitch-flash 0.4s steps(2); }
+@keyframes glitch-flash {
+  0%   { filter: none; transform: none; }
+  25%  { filter: hue-rotate(90deg) brightness(2); transform: translateX(2px); }
+  50%  { filter: none; transform: translateX(-2px); }
+  75%  { filter: hue-rotate(180deg); transform: none; }
+  100% { filter: none; transform: none; }
+}
+
+/* ── Confidence bar ── */
+.meta { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+
+.confRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.confLabel {
+  color: var(--text-dim);
+  flex-shrink: 0;
+  width: 32px;
+  letter-spacing: 0.04em;
+}
+
+/* Fixed-width track — text can never escape */
+.confTrack {
+  flex: 1;
+  height: 6px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  border-radius: 1px;
+}
+
+.confFill {
+  height: 100%;
+  border-radius: 1px;
+  transition: width 0.4s ease, background 0.4s ease;
+}
+
+.confPct {
+  flex-shrink: 0;
+  width: 34px;
+  text-align: right;
+  font-size: 11px;
+  transition: color 0.4s;
+}
+
+/* ── Stats row ── */
+.stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-dim);
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+}
+.stats b { color: var(--cyan); }
